@@ -1,0 +1,7 @@
+node_modules/
+*.sqlite*
+qa/
+dist/
+.env*
+Video-31583.mp4
+
