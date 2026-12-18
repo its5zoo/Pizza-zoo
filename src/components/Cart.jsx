@@ -49,7 +49,7 @@ export function Builder({ detail }) {
         style="line wide"
         run={() => detail(m.id)}
       >
-        <img src={src(m.id)} alt="" />
+        <img src={src(m.id,112)} alt="" />
         {m.name}
         <b>₹{m.price}</b>
       </Btn>
@@ -73,7 +73,7 @@ export function Customise({ item, editing, put }) {
   return (
     <>
       <div className="preview" style={{ background: m.color }}>
-        <Photo id={m.id} />
+        <Photo id={m.id} sizes="min(20vh, 260px)" />
       </div>
       <p>
         {draft.extras.includes(5)
@@ -148,7 +148,7 @@ export function Lines({ items, setCart, edit }) {
       .join(", ");
     return (
       <div className="line" key={i}>
-        <Photo id={x.id} />
+        <Photo id={x.id} sizes="76px" />
         <div>
           <strong>
             {!edit && x.qty + " × "}

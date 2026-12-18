@@ -1,6 +1,8 @@
 import { useState, useRef, useLayoutEffect } from "react";
 import { menu } from "../../shared/menu";
-import { src } from "../components/Food";
+import { src, sources } from "../components/Food";
+// Keep the initial request identical to the one discovered by the HTML parser.
+const heroPreload = document.querySelector('link[rel="preload"][as="image"]');
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 function animate(el, from, duration = 550) {
   if (!reduce.matches)
@@ -62,6 +64,10 @@ export function usePizzaMotion(flavours) {
       const img = new Image();
       img.draggable = false;
       img.alt = m.name;
+      img.fetchPriority = "high";
+      img.decoding = "async";
+      img.sizes = heroPreload.imageSizes;
+      img.srcset = m.id === 0 ? heroPreload.imageSrcset : sources(m.id);
       img.src = src(m.id);
       if (first || reduce.matches) {
         rotor.replaceChildren(img);
@@ -310,18 +316,16 @@ export function usePizzaMotion(flavours) {
   useLayoutEffect(() => {
     const home = homeRef.current;
     document.body.classList.toggle("sun", flavours[index] === 6);
-    home
-      .querySelectorAll(".floating div")
-      .forEach((el, i) =>
-        animate(
-          el,
-          {
-            opacity: 0,
-            transform: "translateY(75px) rotate(-86deg) scale(.2)",
-          },
-          580 + i * 120,
-        ),
-      );
+    home.querySelectorAll(".floating div").forEach((el, i) =>
+      animate(
+        el,
+        {
+          opacity: 0,
+          transform: "translateY(75px) rotate(-86deg) scale(.2)",
+        },
+        580 + i * 120,
+      ),
+    );
     home
       .querySelectorAll("#tag,h1 span,#copy p,.buy")
       .forEach((el, i) =>

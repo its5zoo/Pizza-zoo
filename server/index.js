@@ -58,12 +58,14 @@ http
       if (vite) return vite.middlewares(req, res);
       const file = path === "/" ? "index.html" : path.slice(1);
       if (
-        /^(?:assets\/)?[\w-]+\.\w+$/.test(file) &&
+        /^(?:assets\/|images\/v\d+\/)?[\w-]+\.\w+$/.test(file) &&
         types[file.split(".")[1]]
       ) {
         const data = await readFile(
           new URL("../dist/" + file, import.meta.url),
         );
+        if (file.startsWith("images/"))
+          res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
         res.setHeader("Content-Type", types[file.split(".")[1]]);
         res.end(data);
         return;

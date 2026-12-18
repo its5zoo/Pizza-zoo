@@ -34,6 +34,10 @@ Use the repository root. The Vite preset in vercel.json builds dist/ and routes 
 - server/index.js runs the HTTP server and SQLite API.
 - tests/ contains browser checks.
 
+## Food images
+
+Pre-generated WebP variants in public/images/v1 are served directly. To change the originals, use a new version directory in scripts/optimize_images.py and run `python scripts/optimize_images.py` with Pillow. Update the version in index.html, src/components/Food.jsx and vercel.json before publishing. Versioned URLs are cached for a year.
+
 ## Checks
 
 Install Google Chrome, Python 3, Playwright and Pillow. Run from the repository root.

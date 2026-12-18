@@ -27,7 +27,7 @@ export function Specials({ detail, code, deal }) {
               Next special <Arrow />
             </button>
           </div>
-          <Photo key={m.id} id={m.id} />
+          <Photo key={m.id} id={m.id} sizes="(max-width: 700px) 62vw, 33vw" />
         </div>
         <div id="loved">
           <h3>Most loved</h3>
@@ -118,11 +118,11 @@ export function Kitchen({ detail, build }) {
           className="pull"
           aria-label="Build your own pizza"
         >
-          <img src="d6.webp" alt="" />
+          <img src="d6.webp" alt="" loading="lazy" decoding="async" />
           <svg viewBox="0 0 100 100" preserveAspectRatio="none">
             <path d="M6 31Q17 42 25 43M11 33Q19 41 31 45M18 35Q21 42 34 46M29 38Q36 47 44 49M36 40Q41 44 49 50M18 9Q25 27 32 23M24 16Q30 28 35 29M32 27Q34 34 44 40M38 35Q41 42 50 49" />
           </svg>
-          <img src="d6.webp" alt="" />
+          <img src="d6.webp" alt="" loading="lazy" decoding="async" />
         </button>
       </section>
       <section id="story" className="pad">
@@ -153,7 +153,7 @@ export function Kitchen({ detail, build }) {
           </div>
         </div>
         <div id="still">
-          <img key={ingredient} alt="" src={story[ingredient][1] + ".webp"} />
+          <img key={ingredient} alt="" loading="lazy" src={story[ingredient][1] + ".webp"} />
         </div>
       </section>
     </>

@@ -11,6 +11,12 @@ try:
   p.on('pageerror',lambda e:print(e))
   p.goto('http://127.0.0.1:3136')
   p.wait_for_timeout(1100)
+  assert p.evaluate("""async () => {
+    const images = [...document.querySelectorAll('#pizza img, #thumbs img')]
+    await Promise.all(images.map(img => img.decode()))
+    return images.length === 7 && images[0].currentSrc.endsWith('0-384.webp')
+      && images.slice(1).every(img => img.naturalWidth === 112)
+  }""")
   for w,h in [(320,568),(360,640),(375,667),(390,844),(412,915),(430,932),(568,320),(740,360),(844,390)]:
    p.set_viewport_size(dict(width=w,height=h));p.evaluate("window.scrollTo({top:0,behavior:'instant'})");p.wait_for_timeout(260)
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')

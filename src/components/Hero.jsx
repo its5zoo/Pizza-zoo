@@ -98,7 +98,13 @@ export default function Hero({ detail, add }) {
               aria-pressed={i === index}
               onClick={() => slide(i)}
             >
-              <img draggable={false} src={src(item)} alt={menu[item].name} />
+              <img
+                draggable={false}
+                src={src(item, 112)}
+                fetchPriority="low"
+                decoding="async"
+                alt={menu[item].name}
+              />
             </button>
           ))}
         </div>
